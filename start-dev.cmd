@@ -1,0 +1,3 @@
+@echo off
+echo Starting EMLL App Development Server...
+powershell -ExecutionPolicy Bypass -File "%~dp0start-dev-server.ps1"
