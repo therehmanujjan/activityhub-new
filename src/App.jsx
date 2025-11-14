@@ -360,12 +360,6 @@ const App = () => {
                   Don't have an account? Sign up
                 </button>
               </div>
-
-              <div className="mt-6 text-center">
-                <p className="text-xs text-gray-400">
-                  Demo: admin/admin123 or client_mgr/client123
-                </p>
-              </div>
             </form>
           ) : (
             <form onSubmit={handleRegister} className="space-y-6">

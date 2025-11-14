@@ -90,33 +90,35 @@ const Projects = ({ addNotification }) => {
           <input className="px-3 py-2 border rounded" placeholder="Client" value={form.client} onChange={e => setForm({ ...form, client: e.target.value })} />
           <select className="px-3 py-2 border rounded" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
             <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
+            <option value="planning">Planning</option>
+            <option value="in_progress">In Progress</option>
             <option value="completed">Completed</option>
+            <option value="on_hold">On Hold</option>
           </select>
           <input className="px-3 py-2 border rounded" type="date" value={form.startDate} onChange={e => setForm({ ...form, startDate: e.target.value })} />
           <input className="px-3 py-2 border rounded" type="date" value={form.endDate} onChange={e => setForm({ ...form, endDate: e.target.value })} />
           <div className="md:col-span-3 flex gap-3">
             <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">{editingId ? 'Update' : 'Add'} Project</button>
-            {editingId && <button type="button" className="px-4 py-2 border rounded" onClick={() => { setEditingId(null); reset(); }}>Cancel</button>}
+            {editingId && <button type="button" className="px-4 py-2 text-red-600 border rounded" onClick={() => { setEditingId(null); reset(); }}>Cancel</button>}
           </div>
         </form>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-semibold mb-4">Projects</h3>
+        <h3 className="text-lg text-gray-900 font-semibold mb-4">Projects</h3>
         {projects.length === 0 ? (
-          <p className="text-slate-600">No projects yet.</p>
+          <p className="text-gray-600">No projects yet.</p>
         ) : (
           <div className="space-y-3">
             {projects.map(p => (
               <div key={p.id} className="p-4 bg-gray-50 rounded border flex items-start justify-between">
                 <div>
-                  <div className="font-medium">{p.name}</div>
-                  <div className="text-sm text-slate-600">{p.client} {p.startDate && `• ${p.startDate}`} {p.endDate && `→ ${p.endDate}`}</div>
+                  <div className="font-medium text-gray-900">{p.name}</div>
+                  <div className="text-sm text-gray-600">{p.client} {p.startDate && `• ${p.startDate}`} {p.endDate && `→ ${p.endDate}`}</div>
                   <div className="text-xs mt-1"><span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">{p.status}</span></div>
                 </div>
                 <div className="flex gap-2">
-                  <button className="px-3 py-1 border rounded" onClick={() => edit(p)}>Edit</button>
+                  <button className="px-3 py-1 text-gray-600 border rounded" onClick={() => edit(p)}>Edit</button>
                   <button className="px-3 py-1 bg-red-600 text-white rounded" onClick={() => del(p.id)}>Delete</button>
                 </div>
               </div>

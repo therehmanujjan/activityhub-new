@@ -85,23 +85,23 @@ const Notes = ({ currentUser, addNotification }) => {
           <textarea className="px-3 py-2 border rounded md:col-span-2" rows={3} placeholder="Content" value={form.content} onChange={e => setForm({ ...form, content: e.target.value })} />
           <div className="md:col-span-3 flex gap-3">
             <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">{editingId ? 'Update' : 'Add'} Note</button>
-            {editingId && <button type="button" className="px-4 py-2 border rounded" onClick={() => { setEditingId(null); reset(); }}>Cancel</button>}
+            {editingId && <button type="button" className="px-4 py-2 border text-red-600 rounded" onClick={() => { setEditingId(null); reset(); }}>Cancel</button>}
           </div>
         </form>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-semibold mb-4">Notes</h3>
+        <h3 className="text-lg text-gray-900 font-semibold mb-4">Notes</h3>
         {notes.length === 0 ? (
-          <p className="text-slate-600">No notes yet.</p>
+          <p className="text-gray-600">No notes yet.</p>
         ) : (
           <div className="space-y-3">
             {notes.map(n => (
               <div key={n.id} className="p-4 bg-gray-50 rounded border">
-                <div className="font-medium">{n.title}</div>
-                {n.content && <div className="text-sm text-slate-700 mt-1 whitespace-pre-wrap">{n.content}</div>}
+                <div className="font-medium text-gray-900">{n.title}</div>
+                {n.content && <div className="text-sm text-gray-700 mt-1 whitespace-pre-wrap">{n.content}</div>}
                 <div className="mt-2 flex gap-2">
-                  <button className="px-3 py-1 border rounded" onClick={() => edit(n)}>Edit</button>
+                  <button className="px-3 py-1 text-gray-600 border rounded" onClick={() => edit(n)}>Edit</button>
                   <button className="px-3 py-1 bg-red-600 text-white rounded" onClick={() => del(n.id)}>Delete</button>
                 </div>
               </div>

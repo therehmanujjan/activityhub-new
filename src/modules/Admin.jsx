@@ -5,7 +5,7 @@ const Admin = ({ users, setUsers, addNotification }) => {
   const [query, setQuery] = useState('');
 
   const filteredUsers = users.filter(u => (
-    u.fullName.toLowerCase().includes(query.toLowerCase()) ||
+    u.fullName?.toLowerCase().includes(query.toLowerCase()) ||
     u.email?.toLowerCase().includes(query.toLowerCase())
   ));
 

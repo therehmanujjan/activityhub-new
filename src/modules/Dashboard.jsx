@@ -22,9 +22,9 @@ const StatCard = ({ label, value, hint, icon: Icon, trend, color = 'blue' }) => 
           </div>
         )}
       </div>
-      <div className="text-xs text-slate-600 mb-1">{label}</div>
-      <div className="text-2xl font-bold text-slate-900 mb-1">{value}</div>
-      {hint && <div className="text-xs text-slate-500 bg-slate-50 px-2 py-1 rounded-md inline-block">{hint}</div>}
+      <div className="text-xs text-gray-600 mb-1">{label}</div>
+      <div className="text-2xl font-bold text-gray-900 mb-1">{value}</div>
+      {hint && <div className="text-xs text-gray-500 bg-gray-50 px-2 py-1 rounded-md inline-block">{hint}</div>}
     </div>
   );
 };
@@ -52,7 +52,7 @@ const QuickActions = () => (
 const RecentActivityCard = ({ activities }) => (
   <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/40 p-5 shadow-lg">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-base font-bold text-slate-900">Recent Activities</h3>
+      <h3 className="text-base font-bold text-gray-900">Recent Activities</h3>
       <button className="text-blue-600 hover:text-blue-700 text-xs font-medium flex items-center bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-all duration-200 shadow-sm">
         View All <ArrowUpRight className="w-3 h-3 ml-1" />
       </button>
@@ -63,8 +63,8 @@ const RecentActivityCard = ({ activities }) => (
         <div className="w-12 h-12 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
           <Activity className="w-6 h-6 text-blue-500" />
         </div>
-        <p className="text-slate-600 text-sm">No recent activities</p>
-        <p className="text-slate-400 text-xs mt-1">Start tracking your business activities</p>
+        <p className="text-gray-600 text-sm">No recent activities</p>
+        <p className="text-gray-400 text-xs mt-1">Start tracking your business activities</p>
       </div>
     ) : (
       <div className="space-y-3">
@@ -72,8 +72,8 @@ const RecentActivityCard = ({ activities }) => (
           <div key={activity.id} className="flex items-start space-x-3 p-3 bg-gradient-to-r from-slate-50 to-slate-100 rounded-xl hover:from-blue-50 hover:to-blue-100 transition-all duration-200 border border-slate-100 shadow-sm hover:shadow-md">
             <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mt-2 flex-shrink-0 shadow-sm"></div>
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-slate-900 truncate text-sm">{activity.title}</p>
-              <div className="flex items-center mt-1.5 space-x-2 text-xs text-slate-500 bg-white px-2 py-1 rounded-md inline-flex">
+              <p className="font-medium text-gray-900 truncate text-sm">{activity.title}</p>
+              <div className="flex items-center mt-1.5 space-x-2 text-xs text-gray-500 bg-white px-2 py-1 rounded-md inline-flex">
                 <Clock className="w-3 h-3" />
                 <span>{new Date(activity.datetime).toLocaleDateString()}</span>
                 {activity.location && (
@@ -83,7 +83,7 @@ const RecentActivityCard = ({ activities }) => (
                   </>
                 )}
               </div>
-              <p className="text-xs text-slate-400 mt-1.5 bg-slate-100 px-2 py-0.5 rounded-md inline-block">By {activity.createdBy}</p>
+              <p className="text-xs text-gray-400 mt-1.5 bg-gray-100 px-2 py-0.5 rounded-md inline-block">By {activity.createdBy}</p>
             </div>
           </div>
         ))}
@@ -95,7 +95,7 @@ const RecentActivityCard = ({ activities }) => (
 const UpcomingEventsCard = ({ events }) => (
   <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/40 p-5 shadow-lg">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-base font-bold text-slate-900">Upcoming Events</h3>
+      <h3 className="text-base font-bold text-gray-900">Upcoming Events</h3>
       <button className="text-purple-600 hover:text-purple-700 text-xs font-medium flex items-center bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg transition-all duration-200 shadow-sm">
         View Calendar <ArrowUpRight className="w-3 h-3 ml-1" />
       </button>
@@ -106,8 +106,8 @@ const UpcomingEventsCard = ({ events }) => (
         <div className="w-12 h-12 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl flex items-center justify-center mx-auto mb-3">
           <Calendar className="w-6 h-6 text-purple-500" />
         </div>
-        <p className="text-slate-600 text-sm">No upcoming events</p>
-        <p className="text-slate-400 text-xs mt-1">Schedule your next meeting</p>
+        <p className="text-gray-600 text-sm">No upcoming events</p>
+        <p className="text-gray-400 text-xs mt-1">Schedule your next meeting</p>
       </div>
     ) : (
       <div className="space-y-3">
@@ -136,7 +136,7 @@ const UpcomingEventsCard = ({ events }) => (
 const ProjectsOverviewCard = ({ projects }) => (
   <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/40 p-5 shadow-lg">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-base font-bold text-slate-900">Projects Overview</h3>
+      <h3 className="text-base font-bold text-gray-900">Projects Overview</h3>
       <button className="text-orange-600 hover:text-orange-700 text-xs font-medium flex items-center bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-lg transition-all duration-200 shadow-sm">
         Manage <ArrowUpRight className="w-3 h-3 ml-1" />
       </button>
@@ -147,8 +147,8 @@ const ProjectsOverviewCard = ({ projects }) => (
         <div className="w-12 h-12 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl flex items-center justify-center mx-auto mb-3">
           <Briefcase className="w-6 h-6 text-orange-500" />
         </div>
-        <p className="text-slate-600 text-sm">No projects yet</p>
-        <p className="text-slate-400 text-xs mt-1">Create your first project</p>
+        <p className="text-gray-600 text-sm">No projects yet</p>
+        <p className="text-gray-400 text-xs mt-1">Create your first project</p>
       </div>
     ) : (
       <div className="space-y-3">
@@ -157,13 +157,13 @@ const ProjectsOverviewCard = ({ projects }) => (
             'completed': 'bg-gradient-to-r from-green-100 to-green-200 text-green-700 border-green-200',
             'in_progress': 'bg-gradient-to-r from-blue-100 to-blue-200 text-blue-700 border-blue-200',
             'planning': 'bg-gradient-to-r from-orange-100 to-orange-200 text-orange-700 border-orange-200',
-            'on_hold': 'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 border-slate-200'
+            'on_hold': 'bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 border-gray-200'
           };
           
           return (
-            <div key={project.id} className="p-3 bg-gradient-to-r from-slate-50 to-slate-100 rounded-xl hover:from-orange-50 hover:to-orange-100 transition-all duration-200 border border-slate-100 shadow-sm hover:shadow-md">
+            <div key={project.id} className="p-3 bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl hover:from-orange-50 hover:to-orange-100 transition-all duration-200 border border-gray-100 shadow-sm hover:shadow-md">
               <div className="flex items-start justify-between mb-2">
-                <h4 className="font-medium text-slate-900 text-sm">{project.name}</h4>
+                <h4 className="font-medium text-gray-900 text-sm">{project.name}</h4>
                 <span className={`px-2 py-0.5 text-xs font-medium rounded-lg border shadow-sm ${statusColors[project.status] || statusColors.planning}`}>
                   {project.status.replace('_', ' ')}
                 </span>
@@ -262,7 +262,7 @@ const Dashboard = ({ activities = [], events = [], projects = [], boards = [] })
         <div className="xl:col-span-2 space-y-5">
           {/* Quick Actions */}
           <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200/40 p-5 shadow-lg">
-            <h2 className="text-lg font-bold text-slate-900 mb-4">Quick Actions</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-4">Quick Actions</h2>
             <QuickActions />
           </div>
 

@@ -86,7 +86,7 @@ const Boards = ({ addNotification }) => {
       ) : (
         <>
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-bold text-slate-900 mb-4">Add Card</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">Add Card</h3>
         {!board ? (
           <p className="text-slate-600">No boards available.</p>
         ) : (
@@ -109,7 +109,7 @@ const Boards = ({ addNotification }) => {
       {board && (
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-slate-900">{board.name}</h3>
+            <h3 className="text-lg font-bold text-gray-900">{board.name}</h3>
             <select className="px-3 py-2 border rounded" value={boardIndex} onChange={(e) => setBoardIndex(Number(e.target.value))}>
               {boards.map((b, idx) => (
                 <option key={b.id || idx} value={idx}>{b.name || `Board ${idx + 1}`}</option>
@@ -119,18 +119,27 @@ const Boards = ({ addNotification }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {board.columns.map((col) => (
               <div key={col.id} className="bg-gray-50 rounded border p-4">
-                <div className="font-medium mb-3">{col.name}</div>
+                <div
+                  className={`font-medium mb-3 text-bold ${
+                    col.name === 'To Do' ? 'text-red-600' :
+                    col.name === 'In Progress' ? 'text-yellow-600' :
+                    col.name === 'Done' ? 'text-green-600' :
+                    'text-gray-900'
+                  }`}
+                >
+                  {col.name}
+                </div>
                 <div className="space-y-3">
                   {col.cards.length === 0 ? (
-                    <p className="text-slate-600">No cards.</p>
+                    <p className="text-gray-600">No cards.</p>
                   ) : (
                     col.cards.map((card) => (
                       <div key={card.id} className="p-3 bg-white rounded border">
-                        <div className="font-medium">{card.title}</div>
-                        {card.description && <div className="text-sm text-slate-600">{card.description}</div>}
+                        <div className="font-medium text-gray-900">{card.title}</div>
+                        {card.description && <div className="text-sm text-gray-600">{card.description}</div>}
                         <div className="text-xs text-slate-500 mt-1">{card.assignee}</div>
                         <div className="mt-2 flex gap-2">
-                          <button className="px-3 py-1 border rounded" onClick={() => deleteCard(col.id, card.id)}>Delete</button>
+                          <button className="px-3 py-1 border rounded text-red-400" onClick={() => deleteCard(col.id, card.id)}>Delete</button>
                         </div>
                       </div>
                     ))

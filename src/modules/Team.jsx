@@ -22,7 +22,7 @@ const Team = ({ users, setUsers, addNotification }) => {
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-bold text-slate-900 mb-4">Add Member</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">Add Member</h3>
         <form onSubmit={submit} className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <input className="px-3 py-2 border rounded" placeholder="Full Name" value={form.fullName} onChange={e => setForm({ ...form, fullName: e.target.value })} required />
           <input className="px-3 py-2 border rounded" placeholder="Username" value={form.username} onChange={e => setForm({ ...form, username: e.target.value })} required />
@@ -40,15 +40,15 @@ const Team = ({ users, setUsers, addNotification }) => {
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-bold text-slate-900 mb-4">Team</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">Team</h3>
         {users.length === 0 ? (
-          <p className="text-slate-600">No team members yet.</p>
+          <p className="text-gray-600">No team members yet.</p>
         ) : (
           <div className="space-y-3">
             {users.map(u => (
               <div key={u.id} className="p-4 bg-gray-50 rounded border flex items-center justify-between">
                 <div>
-                  <div className="font-medium">{u.fullName}</div>
+                  <div className="font-medium text-gray-900">{u.fullName}</div>
                   <div className="text-sm text-slate-600">@{u.username} • {u.role.replace('_',' ')} {u.department && `• ${u.department}`}</div>
                 </div>
                 <button className="px-3 py-1 bg-red-600 text-white rounded" onClick={() => remove(u.id)}>Remove</button>

@@ -30,14 +30,14 @@ const Analytics = ({ activities = [], events = [], projects = [], notifications 
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft">
-        <h3 className="text-lg font-bold text-slate-900 mb-2">Recent Notifications</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-2">Recent Notifications</h3>
         {notifications.length === 0 ? (
-          <p className="text-slate-600">No notifications.</p>
+          <p className="text-gray-600">No notifications.</p>
         ) : (
           <ul className="space-y-2">
             {notifications.slice(0, 10).map(n => (
               <li key={n.id} className="p-3 bg-gray-50 rounded border">
-                <div className="font-medium text-sm">{n.message}</div>
+                <div className="font-medium text-gray-900 text-sm">{n.message}</div>
                 <div className="text-xs text-slate-600">{new Date(n.timestamp).toLocaleString()}</div>
               </li>
             ))}
